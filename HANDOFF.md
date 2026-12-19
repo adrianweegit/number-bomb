@@ -71,7 +71,7 @@ slowest legal strategy.
 |---|---|---|
 | Repo | `github.com/adrianweegit/number-bomb` | Public. Must stay public for free Pages. |
 | Live game | `https://adrianweegit.github.io/number-bomb/` | GitHub Pages, auto-deploys on push to `main`. |
-| Firebase project | `number-bomb-a166b` | Spark (free) plan. |
+| Firebase project | `number-bomb-7a3b1` | Spark (free) plan. |
 | CI | GitHub Actions, `.github/workflows/test.yml` | Runs both suites on push and PR. |
 | Artifact copy | a private `claude.ai/artifact/...` page | **Stale** and workspace-only. See §14. |
 
@@ -417,7 +417,7 @@ push to `main` redeploys automatically. `.nojekyll` is present. Nothing to run.
 `npx firebase use --add` once). Or paste into the console.
 
 **Alternative** — `npm run deploy` publishes page *and* rules to Firebase
-Hosting at `number-bomb-a166b.web.app`. Currently unused; Pages is the live host.
+Hosting at `number-bomb-7a3b1.web.app`. Currently unused; Pages is the live host.
 
 The service worker is **network-first on purpose**: the site is updated by
 pushing to `main`, so a cache-first worker would serve a stale game for days.
