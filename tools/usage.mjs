@@ -48,7 +48,7 @@ export function summarise(rooms){
     started: 0,
     finished: 0,
     abandonedMidGame: 0,
-    turns: 0, guesses: 0, skips: 0, doubles: 0, trashTalk: 0,
+    turns: 0, guesses: 0, skips: 0, reverses: 0, deaths: 0, doubles: 0, trashTalk: 0,
     players: new Set(), names: new Set(),
     byDay: new Map(),
     biggestTable: 0, longestGame: 0,
@@ -76,14 +76,21 @@ export function summarise(rooms){
     out.turns += log.length;
     for (const e of log){
       if (!e || typeof e !== "object") continue;
-      if (e.side === "skip") out.skips++; else out.guesses++;
+      // A guess is an entry that carries a number. Keying off the side instead
+      // means every outcome added to the wheel later is silently counted as a
+      // guess — which is exactly what Reverse and Immediate Death did.
+      if (e.g === undefined){
+        if (e.side === "reverse") out.reverses++;
+        else if (e.side === "dead") out.deaths++;
+        else out.skips++;
+      } else out.guesses++;
       if (typeof e.m === "string" && e.m) out.trashTalk++;
     }
     // Double Trouble is not stored, but it is visible: two guesses in a row by
-    // the same player, with no skip between them, is a pair.
+    // the same player, with nothing guessless between them, is a pair.
     for (let i = 1; i < log.length; i++){
       const a = log[i - 1], b = log[i];
-      if (a && b && a.p === b.p && a.side !== "skip" && b.side !== "skip") out.doubles++;
+      if (a && b && a.p === b.p && a.g !== undefined && b.g !== undefined) out.doubles++;
     }
   }
   return out;
@@ -107,6 +114,8 @@ export function render(s){
   L.push(`  Turns taken           ${s.turns}`);
   L.push(`  ├─ guesses            ${s.guesses}`);
   L.push(`  ├─ skipped by wheel   ${s.skips}  (${pct(s.skips, s.turns)} of turns)`);
+  L.push(`  ├─ reversed the table ${s.reverses}  (${pct(s.reverses, s.turns)} of turns)`);
+  L.push(`  ├─ vaporised on sight ${s.deaths}`);
   L.push(`  └─ Double Trouble     ${s.doubles} pair${s.doubles === 1 ? "" : "s"}`);
   L.push(`  Longest game          ${s.longestGame || "—"} turns`);
   L.push(`  Lines of trash talk   ${s.trashTalk}`);

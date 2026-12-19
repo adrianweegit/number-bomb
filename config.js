@@ -9,10 +9,10 @@
 //
 // Without this file the page still works: it falls back to pass-the-phone.
 window.NUMBER_BOMB_FIREBASE = {
-  apiKey: "AIzaSyDcR6yulGrisupTJN0d-rLt2sXwRGfb8Wo",
-  authDomain: "number-bomb-a166b.firebaseapp.com",
-  projectId: "number-bomb-a166b",
-  storageBucket: "number-bomb-a166b.firebasestorage.app",
-  messagingSenderId: "226121513581",
-  appId: "1:226121513581:web:15eedd6db563fee2455d64"
+  apiKey: "AIzaSyCaN60czuRjXTLML0uNXOJ3FS5QpKpe-HE",
+  authDomain: "number-bomb-7a3b1.firebaseapp.com",
+  projectId: "number-bomb-7a3b1",
+  storageBucket: "number-bomb-7a3b1.firebasestorage.app",
+  messagingSenderId: "640244261244",
+  appId: "1:640244261244:web:6d9b18fa4b319cc0e6c4f9"
 };

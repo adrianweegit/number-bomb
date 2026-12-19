@@ -97,3 +97,33 @@ test("the report says out loud what it cannot see", () => {
   assert.match(out, /skipped by wheel\s+1/);
   assert.match(out, /Double Trouble\s+1 pair\b/, "one pair, not one pairs");
 });
+
+// --- outcomes added to the wheel after this tool was written -----------------
+
+test("a reverse and a death are turns, not guesses", () => {
+  // The first version keyed off `side === "skip"`, so every outcome added to
+  // the wheel later was counted as a guess. It counts numbers now.
+  const s = summarise([ base("WXYZ", { players: ["A", "B"], seats: ["x", "y"],
+    over: true, loser: 0,
+    history: [ low(0, 5), { p: 1, side: "reverse" }, low(0, 6),
+               { p: 1, side: "skip" }, { p: 0, side: "dead" } ] }) ]);
+  assert.equal(s.turns, 5);
+  assert.equal(s.guesses, 2, "only the two entries carrying a number");
+  assert.equal(s.skips, 1, "a reverse must not be lumped in with skips");
+  assert.equal(s.reverses, 1);
+  assert.equal(s.deaths, 1);
+  assert.equal(s.guesses + s.skips + s.reverses + s.deaths, s.turns, "every turn is one of them");
+});
+
+test("a reverse between two of one player's guesses is not a Double Trouble pair", () => {
+  const s = summarise([ base("WXY2", { players: ["A", "B"], seats: ["x", "y"],
+    history: [ low(0, 5), { p: 0, side: "reverse" }, low(0, 6) ] }) ]);
+  assert.equal(s.doubles, 0);
+});
+
+test("the report breaks the wheel's outcomes out separately", () => {
+  const out = render(summarise([ base("WXY3", { players: ["A", "B"], seats: ["x", "y"],
+    history: [ { p: 0, side: "reverse" }, { p: 1, side: "dead" } ] }) ]));
+  assert.match(out, /reversed the table\s+1/);
+  assert.match(out, /vaporised on sight\s+1/);
+});
