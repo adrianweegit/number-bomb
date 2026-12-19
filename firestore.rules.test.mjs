@@ -701,3 +701,13 @@ test("a room opens and starts facing forwards", async () => {
   await assertFails(db("alice").doc(`rooms/${ROOM}`).update({ ...START, dir: -1 }));
   await assertSucceeds(db("alice").doc(`rooms/${ROOM}`).update(START));
 });
+
+// --- reading the room list --------------------------------------------------
+// tools/usage.mjs counts play by listing every room. That is a `list`, not a
+// `get`, and the two are separate operations even though one `read` rule covers
+// both — so it gets its own test rather than being assumed from the `get` above.
+test("a signed-in player may list the rooms; a signed-out one may not", async () => {
+  await seed(playing());
+  await assertSucceeds(db("dave").collection("rooms").get());
+  await assertFails(anon().collection("rooms").get());
+});
